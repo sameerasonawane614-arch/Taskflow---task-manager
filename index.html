@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TaskFlow – Manage Tasks Smarter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+
+    /* MAKE FOOTER STICK TO BOTTOM */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+
+       background: linear-gradient(150deg, #f3f4f6, #e5e7eb); /* soft gray */
+       color: #1f2937; /* dark readable text */
+    }
+
+    /* PAGE CONTENT */
+    .page-content {
+      flex: 1;
+      padding: 10px;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: #065f46; /* deep green */
+      position: sticky;   /* ADD THIS */
+      top: 0;             /* ADD THIS */
+      z-index: 1000;
+    }
+
+    .logo {
+  text-decoration: none;   /* removes underline */
+  color: #f9fafb;          /* keeps your color */
+  font-size: 22px;
+  font-weight: bold;
+}
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #facc15; /* soft yellow accent */
+      font-weight: 500;
+      font-size: 16px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+
+    nav ul li a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 60px;
+    }
+
+    .hero-text {
+      max-width: 520px;
+      color: #111827; /* clean dark text */
+    }
+
+    .hero-text h1 {
+      font-size: 44px;
+      line-height: 1.2;
+      margin-bottom: 30px;
+    }
+
+    .hero-text p {
+      color: #374151; /* soft readable gray */
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-primary {
+      background: #facc15; /* soft yellow */
+      color: #111827;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .banner-img {
+      width: 400px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25));
+      background-color: #fde68a; /* soft light yellow */
+    }
+
+    /* FOOTER */
+footer {
+  margin: 50px auto;
+  width: 90%;
+  max-width: 1100px;
+}
+
+/* MAIN BOX */
+.footer-box {
+  background: linear-gradient(135deg, #064e3b, #022c22);
+  color: #ecfdf5;
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* LEFT SIDE */
+.footer-left {
+  max-width: 420px;
+}
+
+.footer-logo {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.footer-heading {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #facc15;
+}
+
+.footer-left p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #d1fae5;
+}
+
+/* BUTTON */
+.back-top {
+  background: transparent;
+  border: 1px solid #a7f3d0;
+  color: #a7f3d0;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.back-top:hover {
+  background: #065f46;
+}
+
+/* RIGHT SIDE */
+.footer-right {
+  display: flex;
+  align-items: center;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+  color: #facc15;
+}
+
+.footer-column a {
+  display: block;
+  font-size: 14px;
+  margin: 6px 0;
+  color: #d1fae5;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  color: #facc15;
+}
+
+/* BOTTOM STRIP */
+.footer-strip {
+  background: #f59e0b;
+  text-align: center;
+  padding: 10px;
+  font-size: 13px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  margin-top: -10px;
+}
+/* EXPLORE LINKS CONTAINER */
+.explore-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* LINK CARDS */
+.explore-links a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  color: #d1fae5;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+/* HOVER EFFECT */
+.explore-links a:hover {
+  background: #065f46;
+  transform: translateX(5px);
+  color: #facc15;
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="page-content">
+
+    <!-- NAVBAR -->
+    <nav>
+      <a href="index.html" class="logo">TaskFlow</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Dashboard.html">Dashboard</a></li>
+        <li><a href="board.html">Board</a></li>
+        <li><a href="history.html">History</a></li>
+
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>The easiest way to manage your tasks</h1>
+        <p>
+          Organize, track, and complete your tasks effortlessly.
+        </p>
+        <div class="hero-buttons">
+          <a href="Dashboard.html" class="btn-primary">ENTER DASHBOARD</a>
+        </div>
+      </div>
+
+      <img src="a1d7dd9251833f17a8b4c53b59a567b9.jpg"
+           alt="TaskFlow"
+           class="banner-img">
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+<footer>
+
+  <div class="footer-box">
+
+    <!-- LEFT: ABOUT -->
+    <div class="footer-left">
+      <h2 class="footer-logo">TaskFlow</h2>
+
+      <h3 class="footer-heading">
+        Everything you need to stay focused<br />
+        and get things done
+      </h3>
+
+      <p>
+        TASKFLOW is a simple task manager designed to help you organize your work,
+        track progress, and stay productive without distractions.
+        Built with clean design and practical features.
+      </p>
+
+      <button class="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        Back to top
+      </button>
+    </div>
+
+    <!-- RIGHT: YOUR NAV LINKS -->
+    
+
+      <div class="footer-column">
+  <h4>Explore</h4>
+
+  <div class="explore-links">
+    <a href="Dashboard.html">Dashboard</a>
+    <a href="board.html">Board</a>
+    <a href="history.html">History</a>
+  </div>
+</div>
+
+
+  </div>
+
+  <!-- BOTTOM STRIP -->
+  <div class="footer-strip">
+    © 2026 TaskFlow • Built for students
+  </div>
+
+</footer>
+
+</footer>
+</body>
+</html>
